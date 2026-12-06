@@ -3167,7 +3167,7 @@ var css=[
  'html.a11-con2{filter:invert(1) hue-rotate(180deg)}html.a11-con2.a11-sat1{filter:invert(1) hue-rotate(180deg) grayscale(1)}html.a11-con2.a11-sat2{filter:invert(1) hue-rotate(180deg) saturate(1.8)}',
  'html.a11-con2 .a11-flip,html.a11-con2 .a11p-root img,html.a11-con2 .a11-pop img{filter:invert(1) hue-rotate(180deg)}html.a11-con2 body{background:#fff}',
  /* reading guide */
- '.a11-guide{position:fixed;left:0;right:0;pointer-events:none;z-index:9400;display:none}.a11-guide.t{top:0;background:rgba(15,12,30,.45)}.a11-guide.b{bottom:0;background:rgba(15,12,30,.45)}html.a11-guide .a11-guide{display:block}',
+ '.a11-gbar{position:fixed;left:0;right:0;pointer-events:none;z-index:9400;display:none}.a11-gbar.t{top:0;background:rgba(15,12,30,.45)}.a11-gbar.b{bottom:0;background:rgba(15,12,30,.45)}html.a11-guide .a11-gbar{display:block}',
  /* panel */
  '.a11p-bd{position:fixed;inset:0;background:rgba(20,18,40,.25);z-index:9650}',
  '.a11p{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100vw;background:#fff;z-index:9660;display:flex;flex-direction:column;border-left:1px solid #272436;font:16px/1.4 "Atkinson Hyperlegible Next",sans-serif;color:#1c2033;text-align:left}',
@@ -3334,8 +3334,8 @@ D.addEventListener('mouseout',function(e){if(tip&&e.target.closest&&e.target.clo
 
 /* ---------- reading guide ---------- */
 var gT,gB;
-function guide(){var gw=D.createElement('div');gw.className='a11p-root';gT=D.createElement('div');gT.className='a11-guide t';gB=D.createElement('div');gB.className='a11-guide b';gw.appendChild(gT);gw.appendChild(gB);D.body.appendChild(gw);
-  D.addEventListener('mousemove',function(e){if(!st.guide)return;var z=parseFloat(getComputedStyle(D.body).zoom)||1;var y=e.clientY*z;gT.style.height=Math.max(0,y-36)+'px';gB.style.height=Math.max(0,innerHeight-y-36)+'px';});}
+function guide(){var gw=D.createElement('div');gw.className='a11p-root';gT=D.createElement('div');gT.className='a11-gbar t';gB=D.createElement('div');gB.className='a11-gbar b';gw.appendChild(gT);gw.appendChild(gB);D.body.appendChild(gw);
+  D.addEventListener('mousemove',function(e){if(!st.guide)return;var y=e.clientY;gT.style.height=Math.max(0,y-36)+'px';gB.style.height=Math.max(0,innerHeight-y-36)+'px';});}
 
 
 /* ---------- always on: small repairs so every lab meets WCAG 2.2 AA ---------- */
